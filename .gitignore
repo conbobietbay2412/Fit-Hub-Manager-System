@@ -1,0 +1,18 @@
+# Dependencies & Environment
+node_modules/
+.env
+*.log
+
+# Archives & Temp Office files
+*.zip
+~$*.docx
+~$*.xlsx
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local benchmark raw logs & review notes (kept locally, not pushed)
+sql/run/
+benchmark/baseline/fix.md

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    container_name: fitlife-pg
+    shm_size: "256mb"
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "123456"
+      POSTGRES_DB: fitlife_hub
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "5432:5432"
+    volumes:
+      - fitlife_pg_data:/var/lib/postgresql/data
+      - ./sql:/sql
+
+volumes:
+  fitlife_pg_data:

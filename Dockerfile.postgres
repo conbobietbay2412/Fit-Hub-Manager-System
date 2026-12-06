@@ -1,0 +1,14 @@
+FROM postgres:16
+
+# Fix lỗi TimeZone "Asia/Saigon" khi kết nối từ DBeaver / Java trên Windows
+RUN ln -sf /usr/share/zoneinfo/Asia/Ho_Chi_Minh /usr/share/zoneinfo/Asia/Saigon
+
+# Tự động tạo 35 bảng và sinh ~1.5 triệu dòng dữ liệu (y hệt nhau nhờ setseed)
+# ngay trong lần khởi chạy đầu tiên (docker compose up -d)
+COPY sql/01_create_schema.sql      /docker-entrypoint-initdb.d/01_create_schema.sql
+COPY sql/02_seed_master_data.sql   /docker-entrypoint-initdb.d/02_seed_master_data.sql
+COPY sql/03_seed_inventory.sql     /docker-entrypoint-initdb.d/03_seed_inventory.sql
+COPY sql/04_seed_members_sales.sql /docker-entrypoint-initdb.d/04_seed_members_sales.sql
+COPY sql/05_seed_classes_pt.sql    /docker-entrypoint-initdb.d/05_seed_classes_pt.sql
+COPY sql/06_seed_checkin_usage.sql /docker-entrypoint-initdb.d/06_seed_checkin_usage.sql
+COPY sql/07_verify_integrity.sql   /docker-entrypoint-initdb.d/07_verify_integrity.sql

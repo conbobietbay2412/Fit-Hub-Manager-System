@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QR Payment Demo</title>
+    <style>
+      body {
+        font:
+          16px system-ui,
+          sans-serif;
+        background: #f4f6fb;
+        margin: 0;
+        padding: 35px 14px;
+        color: #17253c;
+      }
+      .card {
+        max-width: 480px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 35px #182c4512;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 12px;
+      }
+      p {
+        color: #58677a;
+      }
+      input,
+      button {
+        font: inherit;
+        padding: 12px;
+        border-radius: 9px;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #cbd5e1;
+      }
+      button {
+        background: #1769d2;
+        color: white;
+        border: 0;
+        cursor: pointer;
+        margin-top: 12px;
+        width: 100%;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      img {
+        max-width: 100%;
+        width: 300px;
+        display: block;
+        margin: 16px auto;
+      }
+      #details {
+        display: none;
+      }
+      #status {
+        font-weight: bold;
+        font-size: 20px;
+      }
+      .muted {
+        font-size: 13px;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Thanh toán bằng mã QR</h1>
+      <label for="amount">Số tiền (VND)</label>
+      <input id="amount" type="number" min="1000" value="15000" />
+      <button id="create">Tạo mã QR</button>
+      <section id="details">
+        <img id="qr" alt="Mã QR chuyển khoản" />
+        <p>Mã đơn: <code id="orderId"></code></p>
+        <p>Nội dung chuyển khoản: <strong id="desc"></strong></p>
+        <p>Số tiền: <strong id="money"></strong></p>
+        <p>Trạng thái: <span id="status">PENDING</span></p>
+        <p class="muted">
+          Vui lòng quét mã QR và chuyển khoản đúng số tiền, nội dung. Hệ thống
+          sẽ tự động xác nhận thanh toán khi nhận được thông báo từ SePay.
+        </p>
+      </section>
+      <p id="error" style="color: #bb2b2b" role="alert"></p>
+    </div>
+    <script>
+      let id = null;
+      let timer = null;
+      const $ = (x) => document.getElementById(x);
+
+      async function request(url, opts) {
+        const r = await fetch(url, opts);
+        const data = await r.json();
+        if (!r.ok) throw Error(data.error || data.reason || "Có lỗi");
+        return data;
+      }
+
+      function render(o) {
+        $("status").textContent = o.status;
+        $("status").style.color = o.status === "PAID" ? "#178153" : "#b97800";
+        if (o.status === "PAID" && timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      $("create").onclick = async () => {
+        try {
+          $("error").textContent = "";
+          const o = await request("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: Number($("amount").value) }),
+          });
+          id = o.id;
+          $("details").style.display = "block";
+          $("qr").src = o.qrUrl;
+          $("orderId").textContent = o.id;
+          $("desc").textContent = o.description;
+          $("money").textContent = o.amount.toLocaleString("vi-VN") + " đ";
+          render(o);
+          if (timer) clearInterval(timer);
+          timer = setInterval(async () => {
+            try {
+              render(await request("/api/orders/" + id));
+            } catch (e) {
+              $("error").textContent = e.message;
+            }
+          }, 2000);
+        } catch (e) {
+          $("error").textContent = e.message;
+        }
+      };
+    </script>
+  </body>
+</html>
