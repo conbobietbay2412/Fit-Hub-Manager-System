@@ -1,0 +1,27 @@
+%%{init: {"theme":"base","securityLevel":"loose","flowchart":{"htmlLabels":true,"nodeSpacing":20,"rankSpacing":45,"padding":0,"curve":"stepBefore","useMaxWidth":false},"themeVariables":{"fontFamily":"Arial","fontSize":"15px","lineColor":"#70869a"}}}%%
+flowchart LR
+    ChiNhanh["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>ChiNhanh</th></tr><tr><td style='padding:0 9px'><b>MaCN</b></td></tr><tr><td style='padding:0 9px'>TenCN</td></tr><tr><td style='padding:0 9px'>DiaChi</td></tr><tr><td style='padding:0 9px'>SoDienThoai</td></tr><tr><td style='padding:0 9px'>GioMoCua</td></tr><tr><td style='padding:0 9px'>GioDongCua</td></tr></table>"]
+    NhanVien["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>NhanVien</th></tr><tr><td style='padding:0 9px'><b>MaNV</b></td></tr><tr><td style='padding:0 9px'>TenNV</td></tr><tr><td style='padding:0 9px'><i>MaVaiTro</i></td></tr><tr><td style='padding:0 9px'><i>MaCN</i></td></tr><tr><td style='padding:0 9px'>SoDienThoai</td></tr><tr><td style='padding:0 9px'>TrangThai</td></tr><tr><td style='padding:0 9px'>LuongCoBan</td></tr><tr><td style='padding:0 9px'>MucHoaHongBuoi</td></tr></table>"]
+    SanPhamDichVu["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>SanPhamDichVu</th></tr><tr><td style='padding:0 9px'><b>MaSPDV</b></td></tr><tr><td style='padding:0 9px'>TenSPDV</td></tr><tr><td style='padding:0 9px'><i>MaDanhMuc</i></td></tr><tr><td style='padding:0 9px'>Loai</td></tr><tr><td style='padding:0 9px'>GiaNiemYet</td></tr></table>"]
+    SanPham["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>SanPham</th></tr><tr><td style='padding:0 9px'><i><b>MaSP</b></i></td></tr><tr><td style='padding:0 9px'>DonViTinh</td></tr></table>"]
+    PhieuNhap["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>PhieuNhap</th></tr><tr><td style='padding:0 9px'><b>MaPhieu</b></td></tr><tr><td style='padding:0 9px'><i>MaCNNhap</i></td></tr><tr><td style='padding:0 9px'><i>MaNV</i></td></tr><tr><td style='padding:0 9px'>NgayNhap</td></tr></table>"]
+    LoHang["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>LoHang</th></tr><tr><td style='padding:0 9px'><b>MaLo</b></td></tr><tr><td style='padding:0 9px'><i>MaSP</i></td></tr><tr><td style='padding:0 9px'><i>MaPhieu</i></td></tr><tr><td style='padding:0 9px'>SoLuongNhap</td></tr><tr><td style='padding:0 9px'>NgaySanXuat</td></tr><tr><td style='padding:0 9px'>HanSuDung</td></tr></table>"]
+    TonKhoTheoLo["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>TonKhoTheoLo</th></tr><tr><td style='padding:0 9px'><i><b>MaCN</b></i></td></tr><tr><td style='padding:0 9px'><i><b>MaLo</b></i></td></tr><tr><td style='padding:0 9px'>SoLuongTon</td></tr></table>"]
+    PhieuDieuChuyen["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>PhieuDieuChuyen</th></tr><tr><td style='padding:0 9px'><b>MaPhieuDieuChuyen</b></td></tr><tr><td style='padding:0 9px'><i>MaCNXuat</i></td></tr><tr><td style='padding:0 9px'><i>MaCNNhan</i></td></tr><tr><td style='padding:0 9px'><i>MaNV</i></td></tr><tr><td style='padding:0 9px'>NgayDieuChuyen</td></tr></table>"]
+    ChiTietDieuChuyen["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>ChiTietDieuChuyen</th></tr><tr><td style='padding:0 9px'><i><b>MaPhieuDieuChuyen</b></i></td></tr><tr><td style='padding:0 9px'><i><b>MaLo</b></i></td></tr><tr><td style='padding:0 9px'>SoLuong</td></tr></table>"]
+    LoDangBan["<table style='border-collapse:collapse;text-align:left;font-size:15px;line-height:21px'><tr><th style='background:#174c70;color:white;padding:5px 9px'>LoDangBan</th></tr><tr><td style='padding:0 9px'><i><b>MaCN</b></i></td></tr><tr><td style='padding:0 9px'><i><b>MaSP</b></i></td></tr><tr><td style='padding:0 9px'><i>MaLo</i></td></tr></table>"]
+    ChiNhanh ---|"0..1 : 0..N"| NhanVien
+    SanPhamDichVu ---|"1 : 0..1"| SanPham
+    ChiNhanh ---|"1 : 0..N"| PhieuNhap
+    NhanVien ---|"1 : 0..N"| PhieuNhap
+    ChiNhanh ---|"2 FK"| PhieuDieuChuyen
+    NhanVien ---|"1 : 0..N"| PhieuDieuChuyen
+    SanPham ---|"1 : 0..N"| LoHang
+    PhieuNhap ---|"1 : 0..N"| LoHang
+    ChiNhanh ---|"1 : 0..N"| TonKhoTheoLo
+    LoHang ---|"1 : 0..N"| TonKhoTheoLo
+    PhieuDieuChuyen ---|"1 : 0..N"| ChiTietDieuChuyen
+    LoHang ---|"1 : 0..N"| ChiTietDieuChuyen
+    SanPham ---|"1 : 0..N"| LoDangBan
+    TonKhoTheoLo ---|"1 : 0..N"| LoDangBan
+    classDef default fill:#ffffff,stroke:#9aafc1,stroke-width:1px;

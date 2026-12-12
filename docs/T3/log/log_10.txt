@@ -1,0 +1,36 @@
+CREATE EXTENSION
+                              audit                               | so_dong_vi_pham 
+------------------------------------------------------------------+-----------------
+ A1. LichHen cùng MaPT giao nhau thực sự (Đã đặt/Đã hoàn thành)   |               0
+ A2. LichHen cùng MaHV giao nhau thực sự (Đã đặt/Đã hoàn thành)   |               0
+ A3. PhanCong cùng MaNV chồng ngày (daterange [] , NULL = vô cực) |               0
+ A4. DanhGiaHLV trùng MaLichHen                                   |               0
+ A5. DanhGiaHLV lệch MaHV/MaHLV hoặc lịch chưa hoàn thành         |               0
+(5 rows)
+
+psql:/tmp/t3/10_t3_constraints_audit_and_gist.sql:76: NOTICE:  AUDIT OK: 0 dòng vi phạm -> tiếp tục bật ràng buộc.
+DO
+psql:/tmp/t3/10_t3_constraints_audit_and_gist.sql:106: NOTICE:  Đã tạo ex_lichhen_pt_khonggiao
+psql:/tmp/t3/10_t3_constraints_audit_and_gist.sql:106: NOTICE:  Đã tạo ex_lichhen_hv_khonggiao
+DO
+psql:/tmp/t3/10_t3_constraints_audit_and_gist.sql:123: NOTICE:  Đã tạo ex_phancong_khongchong
+DO
+CREATE INDEX
+CREATE FUNCTION
+DROP TRIGGER
+psql:/tmp/t3/10_t3_constraints_audit_and_gist.sql:165: NOTICE:  trigger "trg_danhgia_pt_hople" for relation "danhgiahlv" does not exist, skipping
+CREATE TRIGGER
+CREATE INDEX
+ANALYZE
+ANALYZE
+ANALYZE
+        bang         |        rang_buoc        |                                                                                                         dinh_nghia                                                                                                          
+---------------------+-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ phancong            | ex_phancong_khongchong  | EXCLUDE USING gist (manv WITH =, daterange(ngaybatdau, ngayketthuc, '[]'::text) WITH &&)
+ lichhen             | ex_lichhen_hv_khonggiao | EXCLUDE USING gist (mahv WITH =, tsrange((ngaytap + batdau), (ngaytap + ketthuc), '[)'::text) WITH &&) WHERE (((trangthai)::text = ANY ((ARRAY['Đã đặt'::character varying, 'Đã hoàn thành'::character varying])::text[])))
+ lichhen             | ex_lichhen_pt_khonggiao | EXCLUDE USING gist (mapt WITH =, tsrange((ngaytap + batdau), (ngaytap + ketthuc), '[)'::text) WITH &&) WHERE (((trangthai)::text = ANY ((ARRAY['Đã đặt'::character varying, 'Đã hoàn thành'::character varying])::text[])))
+ chitietsudungdichvu | uq_ctsd_malichhenpt_nn  | CREATE UNIQUE INDEX uq_ctsd_malichhenpt_nn ON public.chitietsudungdichvu USING btree (malichhenpt) WHERE (malichhenpt IS NOT NULL)
+ danhgiahlv          | trg_danhgia_pt_hople    | TRIGGER CREATE TRIGGER trg_danhgia_pt_hople BEFORE INSERT OR UPDATE OF mahv, mahlv, malichhen ON public.danhgiahlv FOR EACH ROW EXECUTE FUNCTION trg_fn_danhgia_pt_hople()
+ danhgiahlv          | uq_danhgia_malichhen_nn | CREATE UNIQUE INDEX uq_danhgia_malichhen_nn ON public.danhgiahlv USING btree (malichhen) WHERE (malichhen IS NOT NULL)
+(6 rows)
+

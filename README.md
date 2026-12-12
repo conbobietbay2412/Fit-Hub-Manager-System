@@ -111,3 +111,8 @@ Tài liệu này hướng dẫn từng bước từ lúc **giải nén** đến 
 | **Tắt máy mở lại lần sau** | Chỉ cần mở **Docker Desktop** (container `fitlife-pg` tự chạy lại cùng toàn bộ dữ liệu đã lưu), rồi mở DBeaver dùng bình thường. |
 | **Muốn xóa sạch & sinh lại dữ liệu từ đầu** | Chạy 2 lệnh: `docker compose down -v` rồi `docker compose up -d --build`. |
 | **Dừng container khi không dùng** | Chạy: `docker compose stop` (khi cần dùng lại: `docker compose start`). |
+
+
+## Tài liệu và phân công ôn tập
+
+Xem [mục lục tài liệu](docs/README.md) và [phân công ôn vấn đáp theo tên thành viên](docs/on-tap/Phan_Cong_On_Tap_Van_Dap_T1_T2_Phan_Cong_Moi.docx).

@@ -1,0 +1,42 @@
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+VACUUM
+VACUUM
+VACUUM
+VACUUM
+VACUUM
+VACUUM
+VACUUM
+        bang         |         chi_muc         | kich_thuoc |                                                                                          dinh_nghia                                                                                          
+---------------------+-------------------------+------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ checkin             | idx_checkin_mahv_tgvao  | 15 MB      | CREATE INDEX idx_checkin_mahv_tgvao ON public.checkin USING btree (mahv, thoigianvao DESC)
+ chitietsudungdichvu | idx_ctsd_mabuoihoc_inc  | 1616 kB    | CREATE INDEX idx_ctsd_mabuoihoc_inc ON public.chitietsudungdichvu USING btree (mabuoihoc) INCLUDE (masudung) WHERE (mabuoihoc IS NOT NULL)
+ chitietsudungdichvu | idx_ctsd_macheckin      | 16 MB      | CREATE INDEX idx_ctsd_macheckin ON public.chitietsudungdichvu USING btree (macheckin)
+ goidamua            | idx_gdm_hethan_dangdung | 256 kB     | CREATE INDEX idx_gdm_hethan_dangdung ON public.goidamua USING btree (ngayhethan) WHERE ((trangthai)::text = 'Đang dùng'::text)
+ goidamua            | idx_gdm_mahv_dangdung   | 688 kB     | CREATE INDEX idx_gdm_mahv_dangdung ON public.goidamua USING btree (mahv) WHERE ((trangthai)::text = 'Đang dùng'::text)
+ hoadon              | idx_hd_mahv_ngaylap_inc | 4384 kB    | CREATE INDEX idx_hd_mahv_ngaylap_inc ON public.hoadon USING btree (mahv, ngaylap) INCLUDE (mahd) WHERE ((trangthai)::text = 'Đã thanh toán'::text)
+ lichhen             | idx_lh_hv_ngay          | 2536 kB    | CREATE INDEX idx_lh_hv_ngay ON public.lichhen USING btree (mahv, ngaytap) WHERE ((trangthai)::text = ANY ((ARRAY['Đã đặt'::character varying, 'Đã hoàn thành'::character varying])::text[]))
+ lichhen             | idx_lh_pt_ngay          | 2048 kB    | CREATE INDEX idx_lh_pt_ngay ON public.lichhen USING btree (mapt, ngaytap) WHERE ((trangthai)::text = ANY ((ARRAY['Đã đặt'::character varying, 'Đã hoàn thành'::character varying])::text[]))
+ thanhtoan           | idx_tt_thoigian_inc     | 3592 kB    | CREATE INDEX idx_tt_thoigian_inc ON public.thanhtoan USING btree (thoigian) INCLUDE (mahd, sotien) WHERE ((trangthai)::text = 'Thành Công'::text)
+ xeplichbuoihoc      | idx_bh_malophoc         | 128 kB     | CREATE INDEX idx_bh_malophoc ON public.xeplichbuoihoc USING btree (malophoc)
+(10 rows)
+
+        bang         | du_lieu | tong_index 
+---------------------+---------+------------
+ checkin             | 42 MB   | 30 MB
+ chitietsudungdichvu | 34 MB   | 35 MB
+ goidamua            | 8320 kB | 5040 kB
+ hoadon              | 20 MB   | 10 MB
+ lichhen             | 11 MB   | 7576 kB
+ thanhtoan           | 9512 kB | 9480 kB
+ xeplichbuoihoc      | 1704 kB | 608 kB
+(7 rows)
+

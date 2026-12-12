@@ -1,0 +1,402 @@
+// Generated from sql/01_create_schema.sql. CHECK/default expressions omitted.
+Table HangHoiVien {
+  MaHang VARCHAR(10) [pk, not null]
+  TenHang VARCHAR(50) [not null]
+  DiemToiThieu INTEGER [not null]
+  QuyenLoi TEXT
+}
+
+Table ChiNhanh {
+  MaCN VARCHAR(10) [pk, not null]
+  TenCN VARCHAR(100) [not null]
+  DiaChi VARCHAR(255) [not null]
+  SoDienThoai VARCHAR(20) [not null]
+  GioMoCua TIME [not null]
+  GioDongCua TIME [not null]
+}
+
+Table VaiTro {
+  MaVaiTro VARCHAR(15) [pk, not null]
+  TenVaiTro VARCHAR(100) [not null]
+}
+
+Table DanhMuc {
+  MaDanhMuc VARCHAR(20) [pk, not null]
+  TenDanhMuc VARCHAR(100) [not null]
+}
+
+Table HoiVien {
+  MaHV VARCHAR(20) [pk, not null]
+  TenHV VARCHAR(100) [not null]
+  TongDiem INTEGER [not null]
+  MaHangHienTai VARCHAR(10) [not null]
+  Email VARCHAR(120)
+  SoDienThoai VARCHAR(20) [not null, unique]
+  CCCD VARCHAR(20) [not null, unique]
+  GioiTinh VARCHAR(10) [not null]
+  NgaySinh DATE
+  NgayDangKy DATE [not null]
+}
+
+Table PhongTap {
+  MaPhong VARCHAR(15) [pk, not null]
+  TenPhong VARCHAR(100) [not null]
+  LoaiPhong VARCHAR(20) [not null]
+  SucChua INTEGER [not null]
+  MaCN VARCHAR(10) [not null]
+}
+
+Table NhanVien {
+  MaNV VARCHAR(15) [pk, not null]
+  TenNV VARCHAR(100) [not null]
+  MaVaiTro VARCHAR(15) [not null]
+  MaCN VARCHAR(10)
+  SoDienThoai VARCHAR(20) [not null, unique]
+  TrangThai VARCHAR(20) [not null]
+  LuongCoBan NUMERIC(12,2) [not null]
+  MucHoaHongBuoi NUMERIC(12,2)
+}
+
+Table SanPhamDichVu {
+  MaSPDV VARCHAR(20) [pk, not null]
+  TenSPDV VARCHAR(150) [not null]
+  MaDanhMuc VARCHAR(20) [not null]
+  Loai VARCHAR(15) [not null]
+  GiaNiemYet NUMERIC(12,2) [not null]
+}
+
+Table KhuyenMai {
+  MaKM VARCHAR(20) [pk, not null]
+  TenKM VARCHAR(150) [not null]
+  MaCode VARCHAR(30) [unique]
+  PhanTramGiam NUMERIC(5,4) [not null]
+  GiamToiDa NUMERIC(12,2)
+  GiaToiThieuApDung NUMERIC(12,2)
+  MaHangToiThieu VARCHAR(10)
+  NgayBatDau DATE [not null]
+  NgayKetThuc DATE [not null]
+  SoLuong INTEGER
+  SoLuongDaDung INTEGER [not null]
+  TrangThai VARCHAR(20) [not null]
+}
+
+Table LichSuHang {
+  MaHV VARCHAR(20) [not null]
+  MaHang VARCHAR(10) [not null]
+  NgayDatHang DATE [not null]
+  indexes {
+    (MaHV, MaHang) [pk]
+  }
+}
+
+Table PhanCong {
+  MaPhanCong VARCHAR(20) [pk, not null]
+  MaNV VARCHAR(15) [not null]
+  MaCN VARCHAR(10) [not null]
+  NgayBatDau DATE [not null]
+  NgayKetThuc DATE
+  ThoiDiemGhiNhan TIMESTAMP [not null]
+}
+
+Table BangHoaHong {
+  MaBangHH VARCHAR(25) [pk, not null]
+  MaHLV VARCHAR(15) [not null]
+  MaCN VARCHAR(10) [not null]
+  Thang SMALLINT [not null]
+  Nam SMALLINT [not null]
+  SoBuoiHoanThanh INTEGER [not null]
+  TongHoaHong NUMERIC(14,2) [not null]
+  NgayChot DATE [not null]
+  indexes {
+    (MaHLV, MaCN, Thang, Nam) [unique]
+  }
+}
+
+Table SanPham {
+  MaSP VARCHAR(20) [pk, not null]
+  DonViTinh VARCHAR(30)
+}
+
+Table ThoiHanDichVu {
+  MaDV VARCHAR(20) [pk, not null]
+  ThoiHan VARCHAR(30)
+  SoBuoi INTEGER
+  HinhThucSuDung VARCHAR(30) [not null]
+}
+
+Table KhuyenMaiHoiVien {
+  MaKM VARCHAR(20) [not null]
+  MaHV VARCHAR(20) [not null]
+  NgayNhan DATE [not null]
+  TrangThai VARCHAR(20) [not null]
+  indexes {
+    (MaKM, MaHV) [pk]
+  }
+}
+
+Table KhuyenMaiChiNhanh {
+  MaCN VARCHAR(10) [not null]
+  MaKM VARCHAR(20) [not null]
+  indexes {
+    (MaCN, MaKM) [pk]
+  }
+}
+
+Table PhieuNhap {
+  MaPhieu VARCHAR(20) [pk, not null]
+  MaCNNhap VARCHAR(10) [not null]
+  MaNV VARCHAR(15) [not null]
+  NgayNhap DATE [not null]
+}
+
+Table PhieuDieuChuyen {
+  MaPhieuDieuChuyen VARCHAR(20) [pk, not null]
+  MaCNXuat VARCHAR(10) [not null]
+  MaCNNhan VARCHAR(10) [not null]
+  MaNV VARCHAR(15) [not null]
+  NgayDieuChuyen DATE [not null]
+}
+
+Table ChiTietDichVu {
+  MaCTDV VARCHAR(25) [pk, not null]
+  MaDV VARCHAR(20) [not null]
+  ThuTuBuoi INTEGER [not null]
+  TenBuoi VARCHAR(150) [not null]
+  indexes {
+    (MaDV, ThuTuBuoi) [unique]
+  }
+}
+
+Table LoHang {
+  MaLo VARCHAR(25) [pk, not null]
+  MaSP VARCHAR(20) [not null]
+  MaPhieu VARCHAR(20) [not null]
+  SoLuongNhap INTEGER [not null]
+  NgaySanXuat DATE [not null]
+  HanSuDung DATE
+}
+
+Table HoaDon {
+  MaHD VARCHAR(25) [pk, not null]
+  MaHV VARCHAR(20) [not null]
+  MaCN VARCHAR(10) [not null]
+  MaNV VARCHAR(15)
+  NgayLap TIMESTAMP [not null]
+  MaKM VARCHAR(20)
+  TongHoaDonGoc NUMERIC(14,2) [not null]
+  TongHoaDonKhuyenMai NUMERIC(14,2) [not null]
+  TrangThai VARCHAR(25) [not null]
+}
+
+Table LopHoc {
+  MaLopHoc VARCHAR(20) [pk, not null]
+  TenLop VARCHAR(150) [not null]
+  MaPhong VARCHAR(15) [not null]
+  MaDV VARCHAR(20) [not null]
+  SoLuongToiDa INTEGER [not null]
+  SoLuongDaDangKy INTEGER [not null]
+  NgayBatDau DATE [not null]
+  NgayKetThuc DATE [not null]
+}
+
+Table CheckIn {
+  MaCheckIn VARCHAR(25) [pk, not null]
+  MaHV VARCHAR(20) [not null]
+  MaCN VARCHAR(10) [not null]
+  MaLeTan VARCHAR(15)
+  ThoiGianVao TIMESTAMP [not null]
+  ThoiGianRa TIMESTAMP
+  CuaKiemSoat VARCHAR(50)
+}
+
+Table TonKhoTheoLo {
+  MaCN VARCHAR(10) [not null]
+  MaLo VARCHAR(25) [not null]
+  SoLuongTon INTEGER [not null]
+  indexes {
+    (MaCN, MaLo) [pk]
+  }
+}
+
+Table ChiTietDieuChuyen {
+  MaPhieuDieuChuyen VARCHAR(20) [not null]
+  MaLo VARCHAR(25) [not null]
+  SoLuong INTEGER [not null]
+  indexes {
+    (MaPhieuDieuChuyen, MaLo) [pk]
+  }
+}
+
+Table ChiTietHoaDon {
+  MaHD VARCHAR(25) [not null]
+  MaSPDV VARCHAR(20) [not null]
+  SoLuong INTEGER [not null]
+  DonGia NUMERIC(12,2) [not null]
+  MaLo VARCHAR(25)
+  indexes {
+    (MaHD, MaSPDV) [pk]
+  }
+}
+
+Table ThanhToan {
+  MaThanhToan VARCHAR(25) [pk, not null]
+  MaHD VARCHAR(25) [not null, unique]
+  SoTien NUMERIC(14,2) [not null]
+  PhuongThuc VARCHAR(30) [not null]
+  MaGiaoDich VARCHAR(60)
+  ThoiGian TIMESTAMP [not null]
+  TrangThai VARCHAR(20) [not null]
+}
+
+Table LichLop {
+  MaLichLop VARCHAR(20) [pk, not null]
+  MaLopHoc VARCHAR(20) [not null]
+  ThuTrongTuan SMALLINT [not null]
+  GioBatDau TIME [not null]
+  GioKetThuc TIME [not null]
+}
+
+Table XepLichBuoiHoc {
+  MaBuoiHoc VARCHAR(25) [pk, not null]
+  MaLopHoc VARCHAR(20) [not null]
+  MaPhong VARCHAR(15) [not null]
+  MaCTDV VARCHAR(25)
+  MaHLV VARCHAR(15) [not null]
+  NgayHoc DATE [not null]
+  GioBatDau TIME [not null]
+  GioKetThuc TIME [not null]
+  TrangThai VARCHAR(20) [not null]
+}
+
+Table LoDangBan {
+  MaCN VARCHAR(10) [not null]
+  MaSP VARCHAR(20) [not null]
+  MaLo VARCHAR(25) [not null]
+  indexes {
+    (MaCN, MaSP) [pk]
+  }
+}
+
+Table GoiDaMua {
+  MaGoiDaMua VARCHAR(25) [pk, not null]
+  MaHD VARCHAR(25) [not null]
+  MaDV VARCHAR(20) [not null]
+  MaHV VARCHAR(20) [not null]
+  NgayKichHoat DATE
+  NgayHetHan DATE
+  SoBuoiConLai INTEGER
+  TrangThai VARCHAR(25) [not null]
+}
+
+Table LichHen {
+  MaLichHen VARCHAR(25) [pk, not null]
+  MaPT VARCHAR(15) [not null]
+  MaGoiDaMua VARCHAR(25) [not null]
+  MaHV VARCHAR(20) [not null]
+  MaCN VARCHAR(10) [not null]
+  NgayTap DATE [not null]
+  BatDau TIME [not null]
+  KetThuc TIME [not null]
+  TrangThai VARCHAR(25) [not null]
+}
+
+Table ChiTietLopHoc {
+  MaDangKy VARCHAR(25) [pk, not null]
+  MaLopHoc VARCHAR(20) [not null]
+  MaGoiDaMua VARCHAR(25) [not null]
+  MaHV VARCHAR(20) [not null]
+  NgayDangKy DATE [not null]
+  TrangThai VARCHAR(20) [not null]
+}
+
+Table ChiTietSuDungDichVu {
+  MaSuDung VARCHAR(25) [pk, not null]
+  MaCheckIn VARCHAR(25) [not null]
+  MaGoiDaMua VARCHAR(25) [not null]
+  MaLichHenPT VARCHAR(25)
+  MaBuoiHoc VARCHAR(25)
+}
+
+Table DanhGiaHLV {
+  MaDanhGia VARCHAR(25) [pk, not null]
+  MaHV VARCHAR(20) [not null]
+  MaHLV VARCHAR(15) [not null]
+  MaLichHen VARCHAR(25)
+  MaBuoiHoc VARCHAR(25)
+  DiemDanhGia SMALLINT [not null]
+  NhanXet TEXT
+  ThoiGianDanhGia TIMESTAMP [not null]
+  indexes {
+    (MaHV, MaLichHen) [unique]
+    (MaHV, MaBuoiHoc, MaHLV) [unique]
+  }
+}
+
+Ref: HoiVien.MaHangHienTai > HangHoiVien.MaHang
+Ref: PhongTap.MaCN > ChiNhanh.MaCN
+Ref: NhanVien.MaVaiTro > VaiTro.MaVaiTro
+Ref: NhanVien.MaCN > ChiNhanh.MaCN
+Ref: SanPhamDichVu.MaDanhMuc > DanhMuc.MaDanhMuc
+Ref: KhuyenMai.MaHangToiThieu > HangHoiVien.MaHang
+Ref: LichSuHang.MaHV > HoiVien.MaHV
+Ref: LichSuHang.MaHang > HangHoiVien.MaHang
+Ref: PhanCong.MaNV > NhanVien.MaNV
+Ref: PhanCong.MaCN > ChiNhanh.MaCN
+Ref: BangHoaHong.MaHLV > NhanVien.MaNV
+Ref: BangHoaHong.MaCN > ChiNhanh.MaCN
+Ref: SanPham.MaSP - SanPhamDichVu.MaSPDV
+Ref: ThoiHanDichVu.MaDV - SanPhamDichVu.MaSPDV
+Ref: KhuyenMaiHoiVien.MaKM > KhuyenMai.MaKM
+Ref: KhuyenMaiHoiVien.MaHV > HoiVien.MaHV
+Ref: KhuyenMaiChiNhanh.MaCN > ChiNhanh.MaCN
+Ref: KhuyenMaiChiNhanh.MaKM > KhuyenMai.MaKM
+Ref: PhieuNhap.MaCNNhap > ChiNhanh.MaCN
+Ref: PhieuNhap.MaNV > NhanVien.MaNV
+Ref: PhieuDieuChuyen.MaCNXuat > ChiNhanh.MaCN
+Ref: PhieuDieuChuyen.MaCNNhan > ChiNhanh.MaCN
+Ref: PhieuDieuChuyen.MaNV > NhanVien.MaNV
+Ref: ChiTietDichVu.MaDV > ThoiHanDichVu.MaDV
+Ref: LoHang.MaSP > SanPham.MaSP
+Ref: LoHang.MaPhieu > PhieuNhap.MaPhieu
+Ref: HoaDon.MaHV > HoiVien.MaHV
+Ref: HoaDon.MaCN > ChiNhanh.MaCN
+Ref: HoaDon.MaNV > NhanVien.MaNV
+Ref: HoaDon.MaKM > KhuyenMai.MaKM
+Ref: LopHoc.MaPhong > PhongTap.MaPhong
+Ref: LopHoc.MaDV > ThoiHanDichVu.MaDV
+Ref: CheckIn.MaHV > HoiVien.MaHV
+Ref: CheckIn.MaCN > ChiNhanh.MaCN
+Ref: CheckIn.MaLeTan > NhanVien.MaNV
+Ref: TonKhoTheoLo.MaCN > ChiNhanh.MaCN
+Ref: TonKhoTheoLo.MaLo > LoHang.MaLo
+Ref: ChiTietDieuChuyen.MaPhieuDieuChuyen > PhieuDieuChuyen.MaPhieuDieuChuyen
+Ref: ChiTietDieuChuyen.MaLo > LoHang.MaLo
+Ref: ChiTietHoaDon.MaHD > HoaDon.MaHD
+Ref: ChiTietHoaDon.MaSPDV > SanPhamDichVu.MaSPDV
+Ref: ChiTietHoaDon.MaLo > LoHang.MaLo
+Ref: ThanhToan.MaHD - HoaDon.MaHD
+Ref: LichLop.MaLopHoc > LopHoc.MaLopHoc
+Ref: XepLichBuoiHoc.MaLopHoc > LopHoc.MaLopHoc
+Ref: XepLichBuoiHoc.MaPhong > PhongTap.MaPhong
+Ref: XepLichBuoiHoc.MaCTDV > ChiTietDichVu.MaCTDV
+Ref: XepLichBuoiHoc.MaHLV > NhanVien.MaNV
+Ref: LoDangBan.MaSP > SanPham.MaSP
+Ref: LoDangBan.(MaCN, MaLo) > TonKhoTheoLo.(MaCN, MaLo)
+Ref: GoiDaMua.MaDV > ThoiHanDichVu.MaDV
+Ref: GoiDaMua.MaHV > HoiVien.MaHV
+Ref: GoiDaMua.(MaHD, MaDV) > ChiTietHoaDon.(MaHD, MaSPDV)
+Ref: LichHen.MaPT > NhanVien.MaNV
+Ref: LichHen.MaGoiDaMua > GoiDaMua.MaGoiDaMua
+Ref: LichHen.MaHV > HoiVien.MaHV
+Ref: LichHen.MaCN > ChiNhanh.MaCN
+Ref: ChiTietLopHoc.MaLopHoc > LopHoc.MaLopHoc
+Ref: ChiTietLopHoc.MaGoiDaMua > GoiDaMua.MaGoiDaMua
+Ref: ChiTietLopHoc.MaHV > HoiVien.MaHV
+Ref: ChiTietSuDungDichVu.MaCheckIn > CheckIn.MaCheckIn
+Ref: ChiTietSuDungDichVu.MaGoiDaMua > GoiDaMua.MaGoiDaMua
+Ref: ChiTietSuDungDichVu.MaLichHenPT > LichHen.MaLichHen
+Ref: ChiTietSuDungDichVu.MaBuoiHoc > XepLichBuoiHoc.MaBuoiHoc
+Ref: DanhGiaHLV.MaHV > HoiVien.MaHV
+Ref: DanhGiaHLV.MaHLV > NhanVien.MaNV
+Ref: DanhGiaHLV.MaLichHen > LichHen.MaLichHen
+Ref: DanhGiaHLV.MaBuoiHoc > XepLichBuoiHoc.MaBuoiHoc
