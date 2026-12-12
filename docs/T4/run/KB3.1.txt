@@ -1,0 +1,18 @@
+Bitmap Heap Scan on lichhen lh  (cost=8.87..16.69 rows=1 width=65) (actual time=0.570..0.571 rows=1 loops=1)
+  Recheck Cond: ((((mapt)::text = 'NV016'::text) AND (ngaytap = '2026-06-15'::date) AND ((trangthai)::text = ANY ('{"Đã đặt","Đã hoàn thành"}'::text[]))) OR (((mahv)::text = 'HV00100'::text) AND (ngaytap = '2026-06-15'::date) AND ((trangthai)::text = ANY ('{"Đã đặt","Đã hoàn thành"}'::text[]))))
+  Filter: (((trangthai)::text = ANY ('{"Đã đặt","Đã hoàn thành"}'::text[])) AND (batdau < '19:00:00'::time without time zone) AND (ketthuc > '18:00:00'::time without time zone))
+  Rows Removed by Filter: 1
+  Heap Blocks: exact=2
+  Buffers: shared hit=5 read=3
+  ->  BitmapOr  (cost=8.87..8.87 rows=2 width=0) (actual time=0.546..0.547 rows=0 loops=1)
+        Buffers: shared hit=3 read=3
+        ->  Bitmap Index Scan on idx_lh_pt_ngay  (cost=0.00..4.44 rows=2 width=0) (actual time=0.030..0.030 rows=2 loops=1)
+              Index Cond: (((mapt)::text = 'NV016'::text) AND (ngaytap = '2026-06-15'::date))
+              Buffers: shared hit=3
+        ->  Bitmap Index Scan on idx_lh_hv_ngay  (cost=0.00..4.43 rows=1 width=0) (actual time=0.516..0.516 rows=0 loops=1)
+              Index Cond: (((mahv)::text = 'HV00100'::text) AND (ngaytap = '2026-06-15'::date))
+              Buffers: shared read=3
+Planning:
+  Buffers: shared hit=214 read=5
+Planning Time: 2.558 ms
+Execution Time: 0.589 ms

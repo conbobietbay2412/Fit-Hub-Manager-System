@@ -1,0 +1,63 @@
+Limit  (cost=8109.78..8109.86 rows=30 width=131) (actual time=48.129..48.141 rows=30 loops=1)
+  Buffers: shared hit=2369
+  ->  Sort  (cost=8109.78..8115.54 rows=2304 width=131) (actual time=48.127..48.137 rows=30 loops=1)
+        Sort Key: (round((((lh.soluongdadangky)::numeric / (NULLIF(lh.soluongtoida, 0))::numeric) * '100'::numeric), 2)) DESC, ((COALESCE(sum(s.luot), '0'::numeric))::bigint) DESC
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=2369
+        ->  GroupAggregate  (cost=7860.29..8041.73 rows=2304 width=131) (actual time=45.995..48.015 rows=192 loops=1)
+              Group Key: cn.macn, lh.malophoc
+              Buffers: shared hit=2369
+              ->  Sort  (cost=7860.29..7879.01 rows=7488 width=110) (actual time=45.967..46.268 rows=7488 loops=1)
+                    Sort Key: cn.macn, lh.malophoc, bh.mabuoihoc
+                    Sort Method: quicksort  Memory: 1213kB
+                    Buffers: shared hit=2369
+                    ->  Hash Left Join  (cost=6908.86..7378.43 rows=7488 width=110) (actual time=23.159..30.911 rows=7488 loops=1)
+                          Hash Cond: ((bh.mabuoihoc)::text = (s.mabuoihoc)::text)
+                          Buffers: shared hit=2369
+                          ->  Hash Join  (cost=22.09..472.01 rows=7488 width=102) (actual time=1.381..7.055 rows=7488 loops=1)
+                                Hash Cond: ((pt.macn)::text = (cn.macn)::text)
+                                Buffers: shared hit=226
+                                ->  Hash Join  (cost=20.82..444.14 rows=7488 width=83) (actual time=1.365..5.660 rows=7488 loops=1)
+                                      Hash Cond: ((lh.maphong)::text = (pt.maphong)::text)
+                                      Buffers: shared hit=225
+                                      ->  Hash Right Join  (cost=18.20..420.71 rows=7488 width=89) (actual time=1.342..4.141 rows=7488 loops=1)
+                                            Hash Cond: ((bh.malophoc)::text = (lh.malophoc)::text)
+                                            Buffers: shared hit=224
+                                            ->  Seq Scan on xeplichbuoihoc bh  (cost=0.00..362.76 rows=14976 width=31) (actual time=0.002..1.039 rows=14976 loops=1)
+                                                  Buffers: shared hit=213
+                                            ->  Hash  (cost=15.80..15.80 rows=192 width=70) (actual time=0.089..0.090 rows=192 loops=1)
+                                                  Buckets: 1024  Batches: 1  Memory Usage: 28kB
+                                                  Buffers: shared hit=11
+                                                  ->  Seq Scan on lophoc lh  (cost=0.00..15.80 rows=192 width=70) (actual time=0.025..0.059 rows=192 loops=1)
+                                                        Filter: (ngayketthuc >= '2026-01-01'::date)
+                                                        Rows Removed by Filter: 192
+                                                        Buffers: shared hit=11
+                                      ->  Hash  (cost=1.72..1.72 rows=72 width=15) (actual time=0.018..0.019 rows=72 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                                            Buffers: shared hit=1
+                                            ->  Seq Scan on phongtap pt  (cost=0.00..1.72 rows=72 width=15) (actual time=0.003..0.009 rows=72 loops=1)
+                                                  Buffers: shared hit=1
+                                ->  Hash  (cost=1.12..1.12 rows=12 width=24) (actual time=0.010..0.011 rows=12 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on chinhanh cn  (cost=0.00..1.12 rows=12 width=24) (actual time=0.004..0.006 rows=12 loops=1)
+                                            Buffers: shared hit=1
+                          ->  Hash  (cost=6765.34..6765.34 rows=9714 width=17) (actual time=21.680..21.682 rows=11755 loops=1)
+                                Buckets: 16384  Batches: 1  Memory Usage: 691kB
+                                Buffers: shared hit=2143
+                                ->  Subquery Scan on s  (cost=6571.06..6765.34 rows=9714 width=17) (actual time=16.391..19.537 rows=11755 loops=1)
+                                      Buffers: shared hit=2143
+                                      ->  HashAggregate  (cost=6571.06..6668.20 rows=9714 width=17) (actual time=16.390..18.490 rows=11755 loops=1)
+                                            Group Key: chitietsudungdichvu.mabuoihoc
+                                            Batches: 1  Memory Usage: 1169kB
+                                            Buffers: shared hit=2143
+                                            ->  Bitmap Heap Scan on chitietsudungdichvu  (cost=1019.36..6370.16 rows=40180 width=9) (actual time=1.626..7.283 rows=40000 loops=1)
+                                                  Recheck Cond: (mabuoihoc IS NOT NULL)
+                                                  Heap Blocks: exact=1943
+                                                  Buffers: shared hit=2143
+                                                  ->  Bitmap Index Scan on idx_ctsd_mabuoihoc_inc  (cost=0.00..1009.31 rows=40180 width=0) (actual time=1.440..1.440 rows=40000 loops=1)
+                                                        Buffers: shared hit=200
+Planning:
+  Buffers: shared hit=29
+Planning Time: 0.618 ms
+Execution Time: 48.605 ms

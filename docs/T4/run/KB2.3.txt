@@ -1,0 +1,50 @@
+Sort  (cost=186.34..186.35 rows=1 width=103) (actual time=0.192..0.194 rows=10 loops=1)
+  Sort Key: ci.thoigianvao DESC
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=127
+  ->  Nested Loop  (cost=5.31..186.33 rows=1 width=103) (actual time=0.045..0.186 rows=10 loops=1)
+        Buffers: shared hit=127
+        ->  Nested Loop  (cost=5.17..186.17 rows=1 width=84) (actual time=0.042..0.172 rows=10 loops=1)
+              Buffers: shared hit=107
+              ->  Nested Loop  (cost=4.75..185.73 rows=1 width=89) (actual time=0.034..0.124 rows=10 loops=1)
+                    Join Filter: ((cn.macn)::text = (ci.macn)::text)
+                    Rows Removed by Join Filter: 22
+                    Buffers: shared hit=67
+                    ->  Nested Loop  (cost=4.75..184.46 rows=1 width=75) (actual time=0.031..0.107 rows=10 loops=1)
+                          Buffers: shared hit=57
+                          ->  Append  (cost=4.33..66.09 rows=14 width=47) (actual time=0.021..0.042 rows=10 loops=1)
+                                Buffers: shared hit=17
+                                ->  Bitmap Heap Scan on checkin_2026_04 ci_1  (cost=4.33..15.63 rows=3 width=47) (actual time=0.009..0.009 rows=0 loops=1)
+                                      Recheck Cond: (((mahv)::text = 'HV00157'::text) AND (thoigianvao >= '2026-04-01 00:00:00'::timestamp without time zone) AND (thoigianvao < '2026-07-01 00:00:00'::timestamp without time zone))
+                                      Buffers: shared hit=2
+                                      ->  Bitmap Index Scan on checkin_2026_04_mahv_thoigianvao_idx  (cost=0.00..4.33 rows=3 width=0) (actual time=0.007..0.008 rows=0 loops=1)
+                                            Index Cond: (((mahv)::text = 'HV00157'::text) AND (thoigianvao >= '2026-04-01 00:00:00'::timestamp without time zone) AND (thoigianvao < '2026-07-01 00:00:00'::timestamp without time zone))
+                                            Buffers: shared hit=2
+                                ->  Bitmap Heap Scan on checkin_2026_05 ci_2  (cost=4.34..19.43 rows=4 width=47) (actual time=0.012..0.025 rows=10 loops=1)
+                                      Recheck Cond: (((mahv)::text = 'HV00157'::text) AND (thoigianvao >= '2026-04-01 00:00:00'::timestamp without time zone) AND (thoigianvao < '2026-07-01 00:00:00'::timestamp without time zone))
+                                      Heap Blocks: exact=10
+                                      Buffers: shared hit=12
+                                      ->  Bitmap Index Scan on checkin_2026_05_mahv_thoigianvao_idx  (cost=0.00..4.34 rows=4 width=0) (actual time=0.008..0.008 rows=10 loops=1)
+                                            Index Cond: (((mahv)::text = 'HV00157'::text) AND (thoigianvao >= '2026-04-01 00:00:00'::timestamp without time zone) AND (thoigianvao < '2026-07-01 00:00:00'::timestamp without time zone))
+                                            Buffers: shared hit=2
+                                ->  Bitmap Heap Scan on checkin_2026_06 ci_3  (cost=4.51..30.96 rows=7 width=47) (actual time=0.007..0.007 rows=0 loops=1)
+                                      Recheck Cond: (((mahv)::text = 'HV00157'::text) AND (thoigianvao >= '2026-04-01 00:00:00'::timestamp without time zone) AND (thoigianvao < '2026-07-01 00:00:00'::timestamp without time zone))
+                                      Buffers: shared hit=3
+                                      ->  Bitmap Index Scan on checkin_2026_06_mahv_thoigianvao_idx  (cost=0.00..4.51 rows=7 width=0) (actual time=0.006..0.006 rows=0 loops=1)
+                                            Index Cond: (((mahv)::text = 'HV00157'::text) AND (thoigianvao >= '2026-04-01 00:00:00'::timestamp without time zone) AND (thoigianvao < '2026-07-01 00:00:00'::timestamp without time zone))
+                                            Buffers: shared hit=3
+                          ->  Index Scan using idx_ctsd_macheckin_tgvao on chitietsudungdichvu sd  (cost=0.42..8.45 rows=1 width=46) (actual time=0.006..0.006 rows=1 loops=10)
+                                Index Cond: (((macheckin)::text = (ci.macheckin)::text) AND (thoigianvao = ci.thoigianvao))
+                                Buffers: shared hit=40
+                    ->  Seq Scan on chinhanh cn  (cost=0.00..1.12 rows=12 width=24) (actual time=0.000..0.001 rows=3 loops=10)
+                          Buffers: shared hit=10
+              ->  Index Scan using goidamua_pkey on goidamua gdm  (cost=0.42..0.45 rows=1 width=15) (actual time=0.004..0.004 rows=1 loops=10)
+                    Index Cond: ((magoidamua)::text = (sd.magoidamua)::text)
+                    Buffers: shared hit=40
+        ->  Index Scan using sanphamdichvu_pkey on sanphamdichvu sp  (cost=0.14..0.16 rows=1 width=29) (actual time=0.001..0.001 rows=1 loops=10)
+              Index Cond: ((maspdv)::text = (gdm.madv)::text)
+              Buffers: shared hit=20
+Planning:
+  Buffers: shared hit=23
+Planning Time: 0.660 ms
+Execution Time: 0.229 ms

@@ -1,0 +1,24 @@
+Sort  (cost=353.70..359.91 rows=2485 width=164) (actual time=3.123..3.129 rows=144 loops=1)
+  Sort Key: (((date_trunc('month'::text, (m.ngay)::timestamp with time zone)))::date) DESC, (sum(m.doanhthuthucthu)) DESC
+  Sort Method: quicksort  Memory: 38kB
+  Buffers: shared hit=7 read=28
+  ->  HashAggregate  (cost=132.80..213.56 rows=2485 width=164) (actual time=2.925..3.002 rows=144 loops=1)
+        Group Key: cn.macn, date_trunc('month'::text, (m.ngay)::timestamp with time zone)
+        Batches: 1  Memory Usage: 369kB
+        Buffers: shared hit=1 read=28
+        ->  Hash Join  (cost=1.27..95.52 rows=2485 width=62) (actual time=0.317..2.044 rows=2485 loops=1)
+              Hash Cond: ((m.macn)::text = (cn.macn)::text)
+              Buffers: shared hit=1 read=28
+              ->  Seq Scan on mv_kb6_doanhthu_ngay_cn m  (cost=0.00..73.00 rows=2485 width=35) (actual time=0.249..0.971 rows=2485 loops=1)
+                    Filter: ((ngay >= '2025-07-01'::date) AND (ngay < '2026-07-01'::date))
+                    Rows Removed by Filter: 515
+                    Buffers: shared read=28
+              ->  Hash  (cost=1.12..1.12 rows=12 width=24) (actual time=0.014..0.015 rows=12 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on chinhanh cn  (cost=0.00..1.12 rows=12 width=24) (actual time=0.004..0.005 rows=12 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=242 read=4
+Planning Time: 1.805 ms
+Execution Time: 3.272 ms

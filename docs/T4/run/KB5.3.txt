@@ -1,0 +1,38 @@
+Sort  (cost=2536.14..2541.90 rows=2304 width=108) (actual time=23.311..23.323 rows=192 loops=1)
+  Sort Key: cn.macn, m.khunggio
+  Sort Method: quicksort  Memory: 41kB
+  Buffers: shared hit=518
+  ->  HashAggregate  (cost=2344.10..2407.46 rows=2304 width=108) (actual time=23.109..23.203 rows=192 loops=1)
+        Group Key: cn.macn, m.khunggio, sc.tongsucchua
+        Batches: 1  Memory Usage: 177kB
+        Buffers: shared hit=518
+        ->  Hash Join  (cost=3.74..1955.15 rows=31116 width=44) (actual time=0.047..17.490 rows=30983 loops=1)
+              Hash Cond: ((cn.macn)::text = (sc.macn)::text)
+              Buffers: shared hit=518
+              ->  Hash Join  (cost=1.27..1842.15 rows=31116 width=41) (actual time=0.017..12.045 rows=30983 loops=1)
+                    Hash Cond: ((m.macn)::text = (cn.macn)::text)
+                    Buffers: shared hit=517
+                    ->  Seq Scan on mv_kb5_checkin_gio_cn m  (cost=0.00..1730.36 rows=31116 width=17) (actual time=0.006..5.345 rows=30983 loops=1)
+                          Filter: ((ngay >= '2026-01-01'::date) AND (ngay < '2026-07-01'::date))
+                          Rows Removed by Filter: 49974
+                          Buffers: shared hit=516
+                    ->  Hash  (cost=1.12..1.12 rows=12 width=24) (actual time=0.007..0.008 rows=12 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on chinhanh cn  (cost=0.00..1.12 rows=12 width=24) (actual time=0.002..0.003 rows=12 loops=1)
+                                Buffers: shared hit=1
+              ->  Hash  (cost=2.32..2.32 rows=12 width=13) (actual time=0.027..0.028 rows=12 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Subquery Scan on sc  (cost=2.08..2.32 rows=12 width=13) (actual time=0.022..0.026 rows=12 loops=1)
+                          Buffers: shared hit=1
+                          ->  HashAggregate  (cost=2.08..2.20 rows=12 width=13) (actual time=0.021..0.024 rows=12 loops=1)
+                                Group Key: phongtap.macn
+                                Batches: 1  Memory Usage: 24kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on phongtap  (cost=0.00..1.72 rows=72 width=9) (actual time=0.003..0.007 rows=72 loops=1)
+                                      Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=11
+Planning Time: 0.241 ms
+Execution Time: 23.392 ms

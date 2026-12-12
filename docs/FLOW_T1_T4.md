@@ -22,7 +22,7 @@
 | **Task T1** | Đo hiệu năng gốc (Baseline) | `sql/08_baseline_benchmark_queries.sql` | `docs/T1/T1_Bao_Cao_Baseline_10_Kich_Ban_FitLifeHub.docx` | ✅ Xong |
 | **Task T2** | Phân tích giao tác & Thiết kế vật lý | Báo cáo T1 + `01_create_schema.sql` + `docs/T2_Huong_Dan...docx` | Báo cáo T2 (CRUD, Đồ thị truy xuất, 10 Phiếu, Ước lượng đĩa, Bảng chốt giải pháp) | ✅ Xong |
 | **Task T3** | Triển khai SQL tối ưu lên PostgreSQL | Bảng chốt giải pháp từ T2 | Bộ script SQL tối ưu (`sql/optimization/09..15`), log & báo cáo T3 (83/83 PASS) | ✅ Xong |
-| **Task T4** | Đo lại & So sánh hiệu năng Trước/Sau | 10 câu SQL `08_baseline...` trên DB đã tối ưu ở T3 | Báo cáo T4 đối chiếu trực tiếp chỉ số T1 vs T4 (Time, Buffers, Execution Plan) | ⏳ Sau T3 |
+| **Task T4** | Đo lại & So sánh hiệu năng Trước/Sau | 10 câu SQL `queries_t4.sql` trên DB đã tối ưu ở T3 | Báo cáo T4 ([`T4_Bao_Cao_Doi_Chieu_Hieu_Nang_T1_vs_T4.md`](T4/T4_Bao_Cao_Doi_Chieu_Hieu_Nang_T1_vs_T4.md)) + log `docs/T4/run/` | ✅ Xong |
 
 ---
 
@@ -96,7 +96,7 @@ docker exec fitlife-pg psql -U postgres -d fitlife_hub -c "ANALYZE;"
 
 ---
 
-## Task T4 — Đo hiệu năng sau tối ưu & Đối chiếu Trước/Sau ⏳
+## Task T4 — Đo hiệu năng sau tối ưu & Đối chiếu Trước/Sau ✅
 
 * **Mục tiêu:** Chạy lại chính xác 10 câu truy vấn trong `sql/08_baseline_benchmark_queries.sql` (hoặc truy vấn đọc qua Materialized View/cột suy diễn tương ứng đã thống nhất ở T2–T3) trên cơ sở dữ liệu sau khi áp dụng T3.
 * **Quy ước đo (bắt buộc nhất quán với T1):**

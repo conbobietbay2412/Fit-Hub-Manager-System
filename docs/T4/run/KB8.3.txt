@@ -1,0 +1,34 @@
+Limit  (cost=125.55..125.63 rows=30 width=181) (actual time=0.956..0.962 rows=30 loops=1)
+  Buffers: shared hit=27
+  ->  Sort  (cost=125.55..127.47 rows=768 width=181) (actual time=0.955..0.959 rows=30 loops=1)
+        Sort Key: ((sum(m.sobuoihoanthanh) * COALESCE(nv.muchoahongbuoi, '0'::numeric))) DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=27
+        ->  HashAggregate  (cost=81.75..102.87 rows=768 width=181) (actual time=0.770..0.880 rows=170 loops=1)
+              Group Key: nv.manv, cn.macn
+              Batches: 1  Memory Usage: 169kB
+              Buffers: shared hit=27
+              ->  Hash Join  (cost=14.55..72.15 rows=768 width=77) (actual time=0.108..0.584 rows=768 loops=1)
+                    Hash Cond: ((m.macn)::text = (cn.macn)::text)
+                    Buffers: shared hit=27
+                    ->  Hash Join  (cost=13.28..68.15 rows=768 width=58) (actual time=0.095..0.427 rows=768 loops=1)
+                          Hash Cond: ((m.mapt)::text = (nv.manv)::text)
+                          Buffers: shared hit=26
+                          ->  Seq Scan on mv_kb8_hoahong_thang_cn_pt m  (cost=0.00..52.82 rows=768 width=35) (actual time=0.004..0.163 rows=768 loops=1)
+                                Filter: ((thang >= '2026-01-01'::date) AND (thang <= '2026-06-01'::date))
+                                Rows Removed by Filter: 1487
+                                Buffers: shared hit=19
+                          ->  Hash  (cost=9.79..9.79 rows=279 width=29) (actual time=0.074..0.075 rows=279 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 25kB
+                                Buffers: shared hit=7
+                                ->  Seq Scan on nhanvien nv  (cost=0.00..9.79 rows=279 width=29) (actual time=0.003..0.039 rows=279 loops=1)
+                                      Buffers: shared hit=7
+                    ->  Hash  (cost=1.12..1.12 rows=12 width=24) (actual time=0.010..0.011 rows=12 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=1
+                          ->  Seq Scan on chinhanh cn  (cost=0.00..1.12 rows=12 width=24) (actual time=0.005..0.006 rows=12 loops=1)
+                                Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=10
+Planning Time: 0.339 ms
+Execution Time: 1.016 ms

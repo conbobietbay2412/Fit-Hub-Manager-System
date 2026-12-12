@@ -1,0 +1,29 @@
+Nested Loop  (cost=0.86..18.04 rows=1 width=106) (actual time=0.077..0.079 rows=1 loops=1)
+  Buffers: shared hit=11
+  ->  Nested Loop  (cost=0.72..17.88 rows=1 width=101) (actual time=0.071..0.073 rows=1 loops=1)
+        Buffers: shared hit=9
+        ->  Nested Loop  (cost=0.58..17.72 rows=1 width=72) (actual time=0.068..0.070 rows=1 loops=1)
+              Buffers: shared hit=7
+              ->  Nested Loop  (cost=0.29..9.40 rows=1 width=33) (actual time=0.046..0.047 rows=1 loops=1)
+                    Join Filter: ((hhv.mahang)::text = (hv.mahanghientai)::text)
+                    Rows Removed by Join Filter: 3
+                    Buffers: shared hit=4
+                    ->  Index Scan using hoivien_sodienthoai_key on hoivien hv  (cost=0.29..8.31 rows=1 width=29) (actual time=0.038..0.039 rows=1 loops=1)
+                          Index Cond: ((sodienthoai)::text = '0910001234'::text)
+                          Buffers: shared hit=3
+                    ->  Seq Scan on hanghoivien hhv  (cost=0.00..1.04 rows=4 width=12) (actual time=0.004..0.004 rows=4 loops=1)
+                          Buffers: shared hit=1
+              ->  Index Scan using idx_gdm_mahv_dangdung on goidamua gdm  (cost=0.29..8.31 rows=1 width=47) (actual time=0.021..0.022 rows=1 loops=1)
+                    Index Cond: ((mahv)::text = (hv.mahv)::text)
+                    Filter: (((ngayhethan IS NULL) OR (ngayhethan >= '2026-06-30'::date)) AND ((sobuoiconlai IS NULL) OR (sobuoiconlai > 0)))
+                    Buffers: shared hit=3
+        ->  Index Scan using sanphamdichvu_pkey on sanphamdichvu sp  (cost=0.14..0.16 rows=1 width=29) (actual time=0.002..0.002 rows=1 loops=1)
+              Index Cond: ((maspdv)::text = (gdm.madv)::text)
+              Buffers: shared hit=2
+  ->  Index Scan using thoihandichvu_pkey on thoihandichvu dv  (cost=0.14..0.16 rows=1 width=20) (actual time=0.004..0.004 rows=1 loops=1)
+        Index Cond: ((madv)::text = (gdm.madv)::text)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=22
+Planning Time: 0.422 ms
+Execution Time: 0.124 ms

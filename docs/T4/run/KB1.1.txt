@@ -1,0 +1,29 @@
+Nested Loop  (cost=0.86..18.04 rows=1 width=106) (actual time=1.456..1.459 rows=1 loops=1)
+  Buffers: shared hit=7 read=4
+  ->  Nested Loop  (cost=0.72..17.88 rows=1 width=101) (actual time=1.446..1.449 rows=1 loops=1)
+        Buffers: shared hit=5 read=4
+        ->  Nested Loop  (cost=0.58..17.72 rows=1 width=72) (actual time=1.429..1.432 rows=1 loops=1)
+              Buffers: shared hit=3 read=4
+              ->  Nested Loop  (cost=0.29..9.40 rows=1 width=33) (actual time=0.616..0.617 rows=1 loops=1)
+                    Join Filter: ((hhv.mahang)::text = (hv.mahanghientai)::text)
+                    Rows Removed by Join Filter: 3
+                    Buffers: shared hit=2 read=2
+                    ->  Index Scan using hoivien_sodienthoai_key on hoivien hv  (cost=0.29..8.31 rows=1 width=29) (actual time=0.606..0.607 rows=1 loops=1)
+                          Index Cond: ((sodienthoai)::text = '0910001234'::text)
+                          Buffers: shared hit=1 read=2
+                    ->  Seq Scan on hanghoivien hhv  (cost=0.00..1.04 rows=4 width=12) (actual time=0.005..0.005 rows=4 loops=1)
+                          Buffers: shared hit=1
+              ->  Index Scan using idx_gdm_mahv_dangdung on goidamua gdm  (cost=0.29..8.31 rows=1 width=47) (actual time=0.811..0.812 rows=1 loops=1)
+                    Index Cond: ((mahv)::text = (hv.mahv)::text)
+                    Filter: (((ngayhethan IS NULL) OR (ngayhethan >= '2026-06-30'::date)) AND ((sobuoiconlai IS NULL) OR (sobuoiconlai > 0)))
+                    Buffers: shared hit=1 read=2
+        ->  Index Scan using sanphamdichvu_pkey on sanphamdichvu sp  (cost=0.14..0.16 rows=1 width=29) (actual time=0.014..0.014 rows=1 loops=1)
+              Index Cond: ((maspdv)::text = (gdm.madv)::text)
+              Buffers: shared hit=2
+  ->  Index Scan using thoihandichvu_pkey on thoihandichvu dv  (cost=0.14..0.16 rows=1 width=20) (actual time=0.008..0.008 rows=1 loops=1)
+        Index Cond: ((madv)::text = (gdm.madv)::text)
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=370 read=14
+Planning Time: 6.766 ms
+Execution Time: 1.574 ms

@@ -1,0 +1,14 @@
+Limit  (cost=0.58..106.48 rows=100 width=90) (actual time=1.230..37.285 rows=100 loops=1)
+  Buffers: shared hit=241 read=155
+  ->  Nested Loop  (cost=0.58..18577.89 rows=17542 width=90) (actual time=1.229..37.254 rows=100 loops=1)
+        Buffers: shared hit=241 read=155
+        ->  Index Scan using idx_gdm_hethan_dangdung on goidamua gdm  (cost=0.29..4637.07 rows=33014 width=22) (actual time=0.695..1.220 rows=100 loops=1)
+              Buffers: shared hit=94 read=2
+        ->  Index Scan using hoivien_pkey on hoivien hv  (cost=0.29..0.41 rows=1 width=44) (actual time=0.358..0.358 rows=1 loops=100)
+              Index Cond: ((mahv)::text = (gdm.mahv)::text)
+              Filter: (((gdm.ngayhethan >= '2026-06-30'::date) AND (gdm.ngayhethan <= '2026-07-14'::date)) OR (lancheckincuoi IS NULL) OR (lancheckincuoi < '2026-05-31 00:00:00'::timestamp without time zone))
+              Buffers: shared hit=147 read=153
+Planning:
+  Buffers: shared hit=250
+Planning Time: 0.633 ms
+Execution Time: 37.336 ms

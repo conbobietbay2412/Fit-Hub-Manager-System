@@ -1,0 +1,32 @@
+GroupAggregate  (cost=30.77..30.82 rows=2 width=109) (actual time=1.815..1.817 rows=1 loops=1)
+  Group Key: hhv.tenhang
+  Buffers: shared hit=16 read=7
+  ->  Sort  (cost=30.77..30.77 rows=2 width=51) (actual time=1.784..1.787 rows=3 loops=1)
+        Sort Key: hhv.tenhang
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=16 read=7
+        ->  Nested Loop Left Join  (cost=1.12..30.76 rows=2 width=51) (actual time=1.186..1.681 rows=3 loops=1)
+              Buffers: shared hit=13 read=7
+              ->  Nested Loop Left Join  (cost=0.71..13.88 rows=2 width=46) (actual time=0.802..0.808 rows=3 loops=1)
+                    Buffers: shared hit=4 read=4
+                    ->  Nested Loop  (cost=0.29..9.40 rows=1 width=37) (actual time=0.290..0.293 rows=1 loops=1)
+                          Join Filter: ((hhv.mahang)::text = (hv.mahanghientai)::text)
+                          Rows Removed by Join Filter: 3
+                          Buffers: shared hit=3 read=1
+                          ->  Index Scan using hoivien_pkey on hoivien hv  (cost=0.29..8.31 rows=1 width=33) (actual time=0.280..0.282 rows=1 loops=1)
+                                Index Cond: ((mahv)::text = 'HV00019'::text)
+                                Buffers: shared hit=2 read=1
+                          ->  Seq Scan on hanghoivien hhv  (cost=0.00..1.04 rows=4 width=12) (actual time=0.005..0.005 rows=4 loops=1)
+                                Buffers: shared hit=1
+                    ->  Index Only Scan using idx_hd_mahv_ngaylap_inc on hoadon hd  (cost=0.42..4.46 rows=2 width=17) (actual time=0.510..0.512 rows=3 loops=1)
+                          Index Cond: ((mahv = 'HV00019'::text) AND (ngaylap >= '2025-07-01 00:00:00'::timestamp without time zone) AND (ngaylap < '2026-07-01 00:00:00'::timestamp without time zone))
+                          Heap Fetches: 0
+                          Buffers: shared hit=1 read=3
+              ->  Index Scan using thanhtoan_mahd_key on thanhtoan tt  (cost=0.42..8.44 rows=1 width=14) (actual time=0.288..0.288 rows=1 loops=3)
+                    Index Cond: ((mahd)::text = (hd.mahd)::text)
+                    Filter: ((trangthai)::text = 'Thành Công'::text)
+                    Buffers: shared hit=9 read=3
+Planning:
+  Buffers: shared hit=374 read=8 dirtied=2
+Planning Time: 3.473 ms
+Execution Time: 1.927 ms
