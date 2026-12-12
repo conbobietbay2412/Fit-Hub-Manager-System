@@ -15,4 +15,4 @@ Thumbs.db
 
 # Local benchmark raw logs & review notes (kept locally, not pushed)
 sql/run/
-benchmark/baseline/fix.md
+docs/T1/fix.md

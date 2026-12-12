@@ -10,18 +10,24 @@ Tài liệu này hướng dẫn từng bước từ lúc **giải nén** đến 
 2. Mở thư mục vừa giải nén và kiểm tra có đủ các thành phần sau:
    ```text
    FitLife_Hub/
-   ├── docker-compose.yml
-   ├── Dockerfile.postgres
    ├── README.md
-   └── sql/
-       ├── 01_create_schema.sql
-       ├── 02_seed_master_data.sql
-       ├── 03_seed_inventory.sql
-       ├── 04_seed_members_sales.sql
-       ├── 05_seed_classes_pt.sql
-       ├── 06_seed_checkin_usage.sql
-       ├── 07_verify_integrity.sql
-       └── run_all.sql
+   ├── docker/
+   │   ├── docker-compose.yml
+   │   └── Dockerfile.postgres
+   ├── sql/
+   │   ├── 01_create_schema.sql .. 08_baseline_benchmark_queries.sql
+   │   ├── run_all.sql
+   │   └── optimization/          # Bộ script T3 (09..15, queries_t4.sql, run_t3_all.sql)
+   ├── docs/
+   │   ├── T1/                    # Báo cáo Baseline T1
+   │   ├── T2/                    # Báo cáo Thiết kế Vật lý T2
+   │   ├── T3/                    # Kế hoạch, Báo cáo, Log & Screenshot T3
+   │   ├── T4/                    # Báo cáo đối chiếu T4
+   │   ├── erd/                   # Sơ đồ ERD
+   │   ├── on-tap/                # Tài liệu ôn tập vấn đáp
+   │   ├── references/            # Đề bài, slide, báo cáo GĐ1
+   │   └── archive/               # Bản phân công cũ
+   └── qr-payment-demo/
    ```
 
 ---
@@ -37,11 +43,11 @@ Tài liệu này hướng dẫn từng bước từ lúc **giải nén** đến 
 
 ## Bước 3: Chạy Docker để tự động tạo bảng & sinh dữ liệu
 
-1. Mở thư mục vừa giải nén (nơi chứa file `docker-compose.yml`).
+1. Mở thư mục gốc dự án (hoặc vào thư mục `docker/`).
 2. Nhấp chuột vào **thanh địa chỉ** của File Explorer → gõ **`powershell`** → nhấn **Enter** (để mở PowerShell ngay tại đúng thư mục này).
 3. Chạy lệnh sau:
    ```powershell
-   docker compose up -d --build
+   docker compose -f docker/docker-compose.yml up -d --build
    ```
    *Lần chạy đầu tiên, Docker sẽ tự động tải image `postgres:16`, fix sẵn lỗi múi giờ `Asia/Saigon` cho DBeaver, tạo toàn bộ **35 bảng** và sinh **~1,5 triệu dòng dữ liệu** (đồng nhất 100% giữa các thành viên nhờ `setseed`).*
 
@@ -107,10 +113,10 @@ Tài liệu này hướng dẫn từng bước từ lúc **giải nén** đến 
 | Tình huống / Lỗi | Cách xử lý |
 | :--- | :--- |
 | **`failed to connect to the docker API`** | Chưa mở **Docker Desktop**. Hãy mở Docker Desktop, đợi góc trái hiện màu xanh rồi chạy lại Bước 3. |
-| **`port is already allocated` (trùng cổng 5432)** | Máy đã cài sẵn PostgreSQL chạy cổng `5432`. Mở `docker-compose.yml`, đổi dòng `"5432:5432"` thành **`"5433:5432"`**, chạy lại `docker compose up -d --build`, và đổi Port trong DBeaver thành **`5433`**. |
+| **`port is already allocated` (trùng cổng 5432)** | Máy đã cài sẵn PostgreSQL chạy cổng `5432`. Mở `docker/docker-compose.yml`, đổi dòng `"5432:5432"` thành **`"5433:5432"`**, chạy lại `docker compose -f docker/docker-compose.yml up -d --build`, và đổi Port trong DBeaver thành **`5433`**. |
 | **Tắt máy mở lại lần sau** | Chỉ cần mở **Docker Desktop** (container `fitlife-pg` tự chạy lại cùng toàn bộ dữ liệu đã lưu), rồi mở DBeaver dùng bình thường. |
-| **Muốn xóa sạch & sinh lại dữ liệu từ đầu** | Chạy 2 lệnh: `docker compose down -v` rồi `docker compose up -d --build`. |
-| **Dừng container khi không dùng** | Chạy: `docker compose stop` (khi cần dùng lại: `docker compose start`). |
+| **Muốn xóa sạch & sinh lại dữ liệu từ đầu** | Chạy 2 lệnh: `docker compose -f docker/docker-compose.yml down -v` rồi `docker compose -f docker/docker-compose.yml up -d --build`. |
+| **Dừng container khi không dùng** | Chạy: `docker compose -f docker/docker-compose.yml stop` (khi cần dùng lại: `docker compose -f docker/docker-compose.yml start`). |
 
 
 ## Tài liệu và phân công ôn tập

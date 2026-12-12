@@ -18,8 +18,8 @@
 
 | Giai đoạn | Tên gọi | Đầu vào (Input) | Đầu ra (Output) | Trạng thái |
 | :--- | :--- | :--- | :--- | :---: |
-| **Nền tảng** | Schema & Seed dữ liệu chuẩn | `sql/01` → `07`, `docker-compose.yml` | DB `fitlife_hub` (35 bảng, `block_size = 8192` bytes, 18/18 check = `0`) | ✅ Xong |
-| **Task T1** | Đo hiệu năng gốc (Baseline) | `sql/08_baseline_benchmark_queries.sql` | `benchmark/baseline/T1_Bao_Cao_Baseline_10_Kich_Ban_FitLifeHub.docx` | ✅ Xong |
+| **Nền tảng** | Schema & Seed dữ liệu chuẩn | `sql/01` → `07`, `docker/docker-compose.yml` | DB `fitlife_hub` (35 bảng, `block_size = 8192` bytes, 18/18 check = `0`) | ✅ Xong |
+| **Task T1** | Đo hiệu năng gốc (Baseline) | `sql/08_baseline_benchmark_queries.sql` | `docs/T1/T1_Bao_Cao_Baseline_10_Kich_Ban_FitLifeHub.docx` | ✅ Xong |
 | **Task T2** | Phân tích giao tác & Thiết kế vật lý | Báo cáo T1 + `01_create_schema.sql` + `docs/T2_Huong_Dan...docx` | Báo cáo T2 (CRUD, Đồ thị truy xuất, 10 Phiếu, Ước lượng đĩa, Bảng chốt giải pháp) | ✅ Xong |
 | **Task T3** | Triển khai SQL tối ưu lên PostgreSQL | Bảng chốt giải pháp từ T2 | Bộ script SQL tối ưu (`sql/optimization/09..15`), log & báo cáo T3 (83/83 PASS) | ✅ Xong |
 | **Task T4** | Đo lại & So sánh hiệu năng Trước/Sau | 10 câu SQL `08_baseline...` trên DB đã tối ưu ở T3 | Báo cáo T4 đối chiếu trực tiếp chỉ số T1 vs T4 (Time, Buffers, Execution Plan) | ⏳ Sau T3 |
@@ -31,8 +31,8 @@
 Mỗi thành viên khi pull repo về chỉ cần chạy đúng 2 lệnh trong thư mục dự án (đã cố định `setseed()` nên dữ liệu 100% giống nhau trên mọi máy):
 
 ```powershell
-docker compose down -v
-docker compose up -d --build
+docker compose -f docker/docker-compose.yml down -v
+docker compose -f docker/docker-compose.yml up -d --build
 ```
 
 Sau khi `docker logs -f fitlife-pg` báo 18 dòng kiểm tra toàn vẹn đều bằng `0` và PostgreSQL sẵn sàng, chạy `ANALYZE;` 1 lần:
@@ -76,7 +76,7 @@ docker exec fitlife-pg psql -U postgres -d fitlife_hub -c "ANALYZE;"
 
 ## Task T2 — Phân tích giao tác & Thiết kế CSDL mức Vật lý ✅
 
-* **Tài liệu hướng dẫn:** `docs/T2_Huong_Dan_Va_Khung_Thiet_Ke_Vat_Ly_FitLifeHub.docx` (theo chuẩn 6 bước Chương 09).
+* **Tài liệu hướng dẫn & Báo cáo:** `docs/T2/T2_Bao_Cao_Thiet_Ke_Vat_Ly_FitLifeHub.docx` (theo chuẩn 6 bước Chương 09).
 * **4 phần việc cần hoàn thành:**
   1. **Dữ liệu suy diễn & Ràng buộc mức DB** * (phân công hiện hành xem bảng cuối tài liệu): Chốt phương án lưu trữ thật (Trigger) vs tính lúc truy vấn cho `TongDiem`, `MaHangHienTai`, `LanCheckInCuoi`, `TongHoaDonGoc/KhuyenMai`, `SoLuongDaDangKy`, `TongHoaHong` + danh sách ràng buộc nghiệp vụ.
   2. **Ma trận CRUD & Đồ thị truy xuất** * (phân công hiện hành xem bảng cuối tài liệu): Lập ma trận `I/R/U/D` 10 KB × các bảng lớn, vẽ đồ thị truy xuất theo đúng số dòng mới ở Bước 0.
