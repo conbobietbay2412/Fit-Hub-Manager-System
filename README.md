@@ -25,8 +25,7 @@ Tài liệu này hướng dẫn từng bước từ lúc **giải nén** đến 
    │   ├── T4/                    # Báo cáo đối chiếu T4
    │   ├── erd/                   # Sơ đồ ERD
    │   ├── on-tap/                # Tài liệu ôn tập vấn đáp
-   │   ├── references/            # Đề bài, slide, báo cáo GĐ1
-   │   └── archive/               # Bản phân công cũ
+   │   └── references/            # Đề bài, slide, báo cáo GĐ1
    └── qr-payment-demo/
    ```
 
