@@ -1,0 +1,1 @@
+CALL sp_dat_lich_pt('PT_CONC_01', 'NV016', 'GDM_HD_CONC_01_DV12_1', 'HV_CONC_01', CURRENT_DATE + 2, TIME '14:00', TIME '15:00');
